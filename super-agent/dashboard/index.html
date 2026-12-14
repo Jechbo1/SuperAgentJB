@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
-    <meta name="description" content="Illustrative repository audit dashboard for Super Agent.">
+    <meta name="description" content="Read-only public GitHub repository evidence checks for Super Agent.">
     <title>Super Agent — Audit Dashboard</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./audit-engine.js?v=2647ff5" defer></script>
-    <script src="./app.js?v=2647ff5" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=evidence-3">
+    <script src="./audit-engine.js?v=evidence-3" defer></script>
+    <script src="./app.js?v=evidence-3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -43,32 +43,32 @@
 
       <section class="kpi-grid" aria-label="Audit summary">
         <article class="kpi">
-          <span class="kpi-label">Project Score</span>
-          <strong id="project-score">-- / 100</strong>
-          <small id="project-score-status">Awaiting audit</small>
+          <span class="kpi-label">File-signal coverage</span>
+          <strong id="coverage-value">-- / --</strong>
+          <small>Path presence only; content checks are separate</small>
         </article>
         <article class="kpi">
-          <span class="kpi-label">Evidence</span>
+          <span class="kpi-label">Paths found</span>
           <strong id="evidence-count">--</strong>
-          <small>Mapped repository signals</small>
+          <small>Matching paths in the repository tree</small>
         </article>
         <article class="kpi">
-          <span class="kpi-label">Findings</span>
+          <span class="kpi-label">Confirmed findings</span>
           <strong id="finding-count">--</strong>
-          <small id="finding-breakdown">No audit run</small>
+          <small>Manifest, workflow or dependency advisory findings</small>
         </article>
         <article class="kpi">
-          <span class="kpi-label">Remediation</span>
-          <strong id="verified-count">--</strong>
-          <small>Verified signals</small>
+          <span class="kpi-label">Live checks</span>
+          <strong id="content-review-status">--</strong>
+          <small>Manifest, Actions, optional OSV</small>
         </article>
       </section>
 
-      <section class="auditor-grid" aria-label="Auditor roles">
+      <section class="auditor-grid" aria-label="Audit summaries">
         <article class="auditor">
           <header class="section-heading">
-            <h2>Security &amp; Quality Auditor</h2>
-            <span id="security-auditor-count">-- findings</span>
+            <h2>Security evidence</h2>
+            <span id="security-auditor-count">-- checks</span>
           </header>
           <div class="auditor-card">
             <h3 id="security-auditor-title">Repository evidence review</h3>
@@ -80,8 +80,8 @@
         </article>
         <article class="auditor">
           <header class="section-heading">
-            <h2>Architecture &amp; Delivery Auditor</h2>
-            <span id="delivery-auditor-count">-- findings</span>
+            <h2>Delivery evidence</h2>
+            <span id="delivery-auditor-count">-- checks</span>
           </header>
           <div class="auditor-card">
             <h3 id="delivery-auditor-title">Implementation evidence review</h3>
@@ -103,20 +103,20 @@
 
       <section id="report" aria-labelledby="report-title">
         <header class="section-heading">
-          <h2 id="report-title">Audit Report &amp; Remediation Plan</h2>
-          <span id="report-area-count">0 tracked areas</span>
+          <h2 id="report-title">Repository checks &amp; evidence</h2>
+          <span id="report-area-count">Repository checks</span>
         </header>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Area</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody id="findings-table"><tr><td colspan="4">Run an audit to generate findings.</td></tr></tbody>
+            <thead><tr><th>Check</th><th>Status</th><th>Evidence</th><th>Details and limits</th></tr></thead>
+            <tbody id="findings-table"><tr><td colspan="4">Run an audit to inspect repository evidence.</td></tr></tbody>
           </table>
         </div>
       </section>
 
       <section aria-labelledby="history-loading-title">
         <header class="section-heading">
-          <h2 id="history-loading-title">Remediation History</h2>
+          <h2 id="history-loading-title">Suggested next steps</h2>
           <span>Current browser session</span>
         </header>
         <div class="card-list" id="remediation-history" aria-label="Remediation history"></div>
@@ -145,8 +145,8 @@
         </header>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Audit</th><th>Date</th><th>Score</th><th>Outcome</th></tr></thead>
-            <tbody id="audit-history"><tr><td colspan="4">No saved audits.</td></tr></tbody>
+            <thead><tr><th>Audit</th><th>Date</th><th>Paths / findings</th><th>Commit</th><th>Scope</th></tr></thead>
+            <tbody id="audit-history"><tr><td colspan="5">No saved audits.</td></tr></tbody>
           </table>
         </div>
       </section>
@@ -161,6 +161,13 @@
             <input id="repository-path" name="repository-path" type="text" value="Jechbo1/SuperAgentJB" placeholder="owner/repository">
             <small>Public repositories only; no credentials or filesystem access.</small>
           </label>
+          <label class="privacy-option" for="dependency-audit-opt-in">
+            <input id="dependency-audit-opt-in" name="dependency-audit-opt-in" type="checkbox">
+            <span>
+              <strong>Optional npm vulnerability check with OSV</strong>
+              <small>Its queries send resolved npm package names and versions; follow-up requests retrieve public advisory IDs. OSV.dev also receives normal connection metadata. No source code or repository URL is sent. Root npm lockfiles only; unchecked by default.</small>
+            </span>
+          </label>
           <button type="button" id="select-repository">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             Run Audit
@@ -171,8 +178,8 @@
 
       <section class="empty-state" aria-label="Rejected requirements">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 6h14l1 7v5H4v-5Z"/></svg>
-        <h2 id="requirements-state-title">Requirements inventory unavailable</h2>
-        <p id="requirements-state-summary">Run an audit to determine whether repository requirements evidence can be established.</p>
+        <h2 id="requirements-state-title">Requirements: not assessed</h2>
+        <p id="requirements-state-summary">This dashboard does not inspect requirements or judge repository quality.</p>
       </section>
     </main>
 

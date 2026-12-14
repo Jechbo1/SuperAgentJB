@@ -1,8 +1,8 @@
 # Super Agent JB
 
-**Super Agent JB** is an evidence-based repository audit dashboard for public GitHub repositories.
+**Super Agent JB** is a read-only evidence dashboard for public GitHub repositories.
 
-It reads repository metadata and file structure through the public GitHub API, summarizes minimum evidence for documentation, implementation, testing, CI/CD and security, and stores recent audit results in browser local storage. The project also includes the Master Orchestrator rules, auditor roles, reusable skills and report templates for repository-intelligence workflows.
+It reads repository metadata and file paths through the public GitHub API, checks for common documentation, project manifest, test, CI/CD, license, security-guidance and Git ignore paths, and stores compact audit summaries in browser local storage. For a root `package.json`, it checks JSON syntax and whether `npm test` is declared without running the script. When GitHub Actions workflows exist, it looks up runs for the exact commit audited. An optional, unchecked-by-default npm dependency check reads root `package-lock.json` or `npm-shrinkwrap.json` files (lockfile versions 1–3) and queries OSV.dev. If selected, OSV query requests contain only resolved npm package names and versions; follow-up requests retrieve public advisory IDs. OSV.dev also receives normal connection metadata, while source code and repository URLs are not sent. Missing paths are suggestions, not confirmed defects; unknown or unavailable results are never treated as passing. The dashboard does not run tests, scan source code or secrets, or determine production readiness.
 
 The live static dashboard is available at: https://jechbo1.github.io/SuperAgentJB/
 
@@ -25,7 +25,7 @@ npm test
 npm run check
 ```
 
-The tests cover GitHub repository input parsing and evidence-based audit report generation.
+The tests cover GitHub repository input parsing, path evidence, bounded manifest and lockfile parsing, opt-in OSV data flow, and commit-specific workflow results.
 
 ## Structure
 
