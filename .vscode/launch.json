@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Audit Dashboard (debug)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "file://${workspaceFolder}/super-agent/dashboard/index.html",
+      "webRoot": "./super-agent/dashboard"
+    }
+  ]
+}

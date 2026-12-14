@@ -1,0 +1,9 @@
+{
+  "name": "super-agent-jb",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check super-agent/dashboard/audit-engine.js && node --check super-agent/dashboard/app.js"
+  }
+}

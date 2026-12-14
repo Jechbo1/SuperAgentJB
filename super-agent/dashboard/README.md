@@ -1,15 +1,17 @@
 # Super Agent Audit Dashboard
 
-A static, offline-friendly English-language dashboard mockup built with semantic HTML, CSS, and vanilla JavaScript.
+A static English-language repository audit dashboard built with semantic HTML, CSS, and vanilla JavaScript.
 
 ## Run locally
 
-Open `index.html` in a browser. There is no package manager, build step, or backend. Pico.css is loaded from jsDelivr as the component library; `styles.css` provides the complete dashboard theme and layout fallback.
+Open `index.html` in a browser or serve the repository root locally. There is no build step or application backend. An internet connection is required to query the public GitHub API.
 
 ## Demo behavior
 
-- All scores, findings, remediation actions, and history entries are illustrative sample data.
-- The repository path field only echoes the entered text in the page. It does not read files, scan a repository, make network requests, or persist the value.
+- - The repository field accepts `owner/repository` or a public GitHub URL.
+- The dashboard reads repository metadata and the recursive file tree through the GitHub API.
+- Scores and findings are derived from detected repository signals, not a full security or production audit.
+- The latest 10 audits are stored in browser `localStorage`.
 
 ## Files
 
