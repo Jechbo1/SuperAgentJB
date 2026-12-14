@@ -71,6 +71,8 @@ function renderReport(report) {
   const deliveryFindings = report.findings.filter((finding) => deliveryAreas.includes(finding.area));
   setText("#security-auditor-count", `${securityFindings.length} finding${securityFindings.length === 1 ? "" : "s"}`);
   setText("#delivery-auditor-count", `${deliveryFindings.length} finding${deliveryFindings.length === 1 ? "" : "s"}`);
+  setText("#security-auditor-status", securityFindings.length ? "Review required" : "Evidence detected");
+  setText("#delivery-auditor-status", deliveryFindings.length ? "Review required" : "Evidence detected");
   setText("#security-auditor-title", securityFindings.length ? "Security evidence gaps" : "Security evidence detected");
   setText("#security-auditor-summary", securityFindings.length ? securityFindings.map((finding) => finding.area).join(", ") : "No minimum security or distribution gaps detected.");
   setText("#delivery-auditor-title", deliveryFindings.length ? "Delivery evidence gaps" : "Delivery evidence detected");
