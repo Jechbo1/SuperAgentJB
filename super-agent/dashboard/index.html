@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Illustrative repository audit dashboard for Super Agent.">
+    <title>Super Agent — Audit Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="Super Agent Intelligence">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span>Super Agent <strong>Intelligence</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="active" href="#overview" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Audit Dashboard
+        </a>
+      </nav>
+      <div class="header-actions" aria-label="Dashboard utilities">
+        <button class="icon-button" type="button" aria-label="Search" title="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="Notifications" title="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20h4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="dashboard">
+      <section id="overview" class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Illustrative repository audit</p>
+        <h1 id="page-title">Master Orchestrator</h1>
+        <p>Consolidated evidence and remediation guidance for repository baseline 2026-12-10.</p>
+      </section>
+
+      <section class="kpi-grid" aria-label="Audit summary">
+        <article class="kpi">
+          <span class="kpi-label">Project Score</span>
+          <strong>72 / 100</strong>
+          <small>Needs remediation</small>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Requirements</span>
+          <strong>18 / 24</strong>
+          <small>75% implemented</small>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Findings</span>
+          <strong>6</strong>
+          <small>2 high, 3 medium, 1 low</small>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Remediation</span>
+          <strong>58%</strong>
+          <small>14 actions remaining</small>
+        </article>
+      </section>
+
+      <section class="auditor-grid" aria-label="Auditor roles">
+        <article class="auditor">
+          <header class="section-heading">
+            <h2>Security &amp; Quality Auditor</h2>
+            <span>3 findings</span>
+          </header>
+          <div class="auditor-card">
+            <h3>Security and resilience review</h3>
+            <p>Authentication, secret handling, dependencies, and error handling.</p>
+            <div class="badges">
+              <span class="badge danger"><i></i>2 high</span>
+              <span class="badge warning"><i></i>1 medium</span>
+            </div>
+          </div>
+        </article>
+        <article class="auditor">
+          <header class="section-heading">
+            <h2>Architecture &amp; Delivery Auditor</h2>
+            <span>3 findings</span>
+          </header>
+          <div class="auditor-card">
+            <h3>Structure and delivery review</h3>
+            <p>Repository structure, testability, automation, and Azure readiness.</p>
+            <div class="badges">
+              <span class="badge warning"><i></i>2 medium</span>
+              <span class="badge neutral"><i></i>1 low</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside class="live-error" role="alert">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>
+        <div>
+          <strong>Live repository data unavailable</strong>
+          <span>Showing the saved illustrative audit; no repository is being scanned.</span>
+        </div>
+      </aside>
+
+      <section id="report" aria-labelledby="report-title">
+        <header class="section-heading">
+          <h2 id="report-title">Audit Report &amp; Remediation Plan</h2>
+          <span>4 tracked areas</span>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Secret handling</td><td><span class="badge danger">High</span></td><td>Open</td><td>Move credentials to managed configuration</td></tr>
+              <tr><td>Dependency lifecycle</td><td><span class="badge warning">Medium</span></td><td>In progress</td><td>Replace deprecated packages</td></tr>
+              <tr><td>API error responses</td><td><span class="badge warning">Medium</span></td><td>Planned</td><td>Standardize status codes and messages</td></tr>
+              <tr><td>Repository automation</td><td><span class="badge neutral">Low</span></td><td>Complete</td><td>Document the supported audit workflow</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="history-loading-title">
+        <header class="section-heading">
+          <h2 id="history-loading-title">Remediation History</h2>
+          <span>Illustrative loading state</span>
+        </header>
+        <div class="card-list skeleton-list" aria-busy="true" aria-label="Loading remediation history">
+          <article class="card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div></article>
+          <article class="card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="roadmap-title">
+        <header class="section-heading">
+          <h2 id="roadmap-title">Prioritized Extension Roadmap</h2>
+          <span>7 future capabilities</span>
+        </header>
+        <div class="roadmap-grid">
+          <article class="card"><h3>1 · Repository Graph Engine</h3><p>Understand the real relationships between modules.</p></article>
+          <article class="card"><h3>2 · Persistent Audit Memory</h3><p>Compare successive audits and track change over time.</p></article>
+          <article class="card"><h3>3 · Regression Intelligence</h3><p>Detect whether remediation introduced new problems.</p></article>
+          <article class="card"><h3>4 · Requirement Drift Detection</h3><p>Detect divergence between code and requirements.</p></article>
+          <article class="card"><h3>5 · Autonomous Test Generator</h3><p>Recommend tests for insufficiently covered functionality.</p></article>
+          <article class="card"><h3>6 · Multi-agent Peer Review</h3><p>Independently verify important conclusions.</p></article>
+          <article class="card"><h3>7 · Release Gate</h3><p>Prevent release recommendations with critical issues.</p></article>
+        </div>
+      </section>
+
+      <section id="history" aria-labelledby="history-title">
+        <header class="section-heading">
+          <h2 id="history-title">Audit History</h2>
+          <span>3 saved audits</span>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Audit</th><th>Date</th><th>Score</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td>Repository baseline</td><td>2026-12-10</td><td>72</td><td><span class="badge warning">Remediation required</span></td></tr>
+              <tr><td>Architecture review</td><td>2026-11-28</td><td>68</td><td>4 findings open</td></tr>
+              <tr><td>Dependency check</td><td>2026-11-16</td><td>81</td><td>2 updates planned</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="path-title">
+        <header class="section-heading">
+          <h2 id="path-title">Repository path demo</h2>
+          <span>No filesystem access</span>
+        </header>
+        <form class="path-form" id="repository-form">
+          <label for="repository-path">Repository path
+            <input id="repository-path" name="repository-path" type="text" value="/workspace/my-service">
+            <small>Illustrative only; repository analysis is disabled.</small>
+          </label>
+          <button type="button" id="select-repository">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Select Repository
+          </button>
+        </form>
+        <p id="path-feedback" class="path-feedback" aria-live="polite"></p>
+      </section>
+
+      <section class="empty-state" aria-label="Rejected requirements">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 6h14l1 7v5H4v-5Z"/></svg>
+        <h2>No rejected requirements</h2>
+        <p>The illustrative review has no rejected requirements in the current audit baseline.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Super Agent Intelligence</span>
+      <span>v0.1.0 · Illustrative data</span>
+    </footer>
+  </body>
+</html>
