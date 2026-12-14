@@ -1,6 +1,10 @@
 # Super Agent JB
 
-Super Agent JB contains a static repository-audit dashboard and the prompt/skill documentation for a repository intelligence workflow.
+**Super Agent JB** is an evidence-based repository audit dashboard for public GitHub repositories.
+
+It reads repository metadata and file structure through the public GitHub API, summarizes minimum evidence for documentation, implementation, testing, CI/CD and security, and stores recent audit results in browser local storage. The project also includes the Master Orchestrator rules, auditor roles, reusable skills and report templates for repository-intelligence workflows.
+
+The live static dashboard is available at: https://jechbo1.github.io/SuperAgentJB/
 
 ## Run the dashboard
 
